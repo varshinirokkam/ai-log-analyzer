@@ -3,13 +3,22 @@ let samples = {};
 
 fetch("/api/samples").then(response => response.json()).then(data => { samples = data; });
 document.querySelectorAll("[data-sample]").forEach(button => {
-  button.onclick = () => { $("logs").value = samples[button.dataset.sample] || ""; };
+  button.onclick = () => {
+    $("logs").value = samples[button.dataset.sample] || "";
+    updateLineCount();
+  };
 });
+function updateLineCount() {
+  const value = $("logs").value.trim();
+  $("lineCount").textContent = `${value ? value.split(/\r?\n/).length : 0} lines`;
+}
+$("logs").addEventListener("input", updateLineCount);
 $("clear").onclick = () => {
   $("logs").value = "";
+  updateLineCount();
   $("result").hidden = true;
   $("empty").hidden = false;
-  $("severity").textContent = "WAITING";
+  $("severity").textContent = "NO ANALYSIS";
   $("severity").className = "badge neutral";
 };
 $("analyze").onclick = async () => {
