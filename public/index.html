@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Log Analyzer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mark">LA</div>
+      <div><span class="eyebrow">BEGINNER AI PROJECT</span><h1>AI Log Analyzer</h1></div>
+      <span class="online">● READY</span>
+    </header>
+    <section class="intro">
+      <div><span class="eyebrow">PASTE · ANALYZE · RESOLVE</span><h2>Turn noisy logs into<br><em>clear next steps.</em></h2></div>
+      <p>Paste application logs below. The analyzer detects common failures, assigns severity, explains the likely cause, and recommends practical fixes.</p>
+    </section>
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-title"><span>01 / INPUT LOGS</span><button id="clear" class="link">CLEAR</button></div>
+        <textarea id="logs" spellcheck="false" placeholder="Paste your application logs here..."></textarea>
+        <div class="samples">TRY A SAMPLE <button data-sample="database">DATABASE</button><button data-sample="memory">MEMORY</button><button data-sample="authentication">AUTH</button></div>
+        <button id="analyze" class="primary">ANALYZE LOGS →</button>
+      </div>
+      <div class="panel result-panel">
+        <div class="panel-title"><span>02 / ANALYSIS</span><span id="severity" class="badge neutral">WAITING</span></div>
+        <div id="empty" class="empty"><div class="pulse"></div><p>Your diagnosis will appear here.</p></div>
+        <div id="result" hidden>
+          <p class="label">PROBABLE CAUSE</p><h3 id="cause"></h3>
+          <div id="stats" class="stats"></div>
+          <p class="label">RECOMMENDED ACTIONS</p><ol id="actions"></ol>
+          <p class="label">DETECTED PATTERNS</p><div id="patterns"></div>
+        </div>
+      </div>
+    </section>
+    <footer>Runs locally · No logs leave your computer · Rule-based AI demonstration</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
