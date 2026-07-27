@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "description": "A beginner-friendly log analyzer that detects common application failures and recommends fixes.",
   "type": "module",
+  "bin": {
+    "analyze-logs": "./src/cli.js"
+  },
   "scripts": {
-    "start": "node src/server.js",
+    "start": "node src/cli.js",
+    "demo": "node src/cli.js examples/database-timeout.log",
     "test": "node --test",
-    "check": "node --check src/analyzer.js && node --check src/server.js"
+    "check": "node --check src/analyzer.js && node --check src/cli.js"
   },
   "engines": {
     "node": ">=20"

@@ -1,16 +1,17 @@
-# AI Log Analyzer
+# AI Log Analyzer CLI
 
-A simple, beginner-friendly application that turns raw application logs into a clear diagnosis and recommended next steps.
+A simple command-line project that turns raw application logs into a clear diagnosis and recommended next steps. There is no website, server, account, or external service.
 
 ## Features
 
-- Paste any application log text
+- Analyze a log file or pipe logs directly from another command
 - Detect database, memory, authentication, availability, and latency problems
 - Assign a severity level
 - Explain the probable cause
 - Recommend practical troubleshooting steps
-- Use built-in sample logs
-- Keep all log processing local
+- Print a readable terminal report or JSON
+- Include realistic sample log files
+- Keep all processing on your computer
 - Run without third-party dependencies
 
 ## How it works
@@ -19,15 +20,56 @@ The analyzer uses a small, explainable rule engine. Each rule contains patterns,
 
 This deliberate design makes the project easy to understand and extend. A production version could replace or augment the rule engine with an LLM, embeddings, or an observability platform.
 
-## Run locally
+## Quick start
 
 Requires Node.js 20 or newer.
 
 ```bash
-npm start
+npm run demo
 ```
 
-Open [http://localhost:3001](http://localhost:3001).
+Example output:
+
+```text
+AI LOG ANALYZER
+──────────────────────────────────────────────────────────
+
+SEVERITY       CRITICAL
+LOG SUMMARY    4 lines · 2 errors · 0 warnings
+
+PROBABLE CAUSE
+The application cannot reach the database or the connection pool is exhausted.
+
+DETECTED SIGNALS
+  - database-timeout (2 matches)
+  - service-unavailable (1 match)
+  - application-error (2 matches)
+
+RECOMMENDED ACTIONS
+  1. Check database health and network connectivity.
+  2. Inspect active connections and slow queries.
+  3. Verify connection-pool limits and credentials.
+```
+
+## Analyze your logs
+
+Pass a file:
+
+```bash
+node src/cli.js path/to/application.log
+```
+
+Or pipe logs from another command:
+
+```bash
+cat application.log | node src/cli.js
+```
+
+Request JSON for scripts and automation:
+
+```bash
+node src/cli.js application.log --json
+```
 
 ## Test
 
@@ -53,10 +95,10 @@ Add an object to the `rules` array in `src/analyzer.js`:
 ## Skills demonstrated
 
 - JavaScript and Node.js
-- REST API design
+- Command-line application development
 - Pattern matching and classification
 - Error handling and input validation
-- Responsive frontend development
+- File and standard-input processing
 - Automated tests
 - GitHub Actions
 

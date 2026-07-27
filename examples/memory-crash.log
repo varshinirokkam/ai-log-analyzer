@@ -1,0 +1,3 @@
+2026-07-26T18:20:10Z INFO worker processing batch=8000
+2026-07-26T18:20:12Z WARN heap usage reached 94%
+2026-07-26T18:20:14Z FATAL JavaScript heap limit reached: out of memory

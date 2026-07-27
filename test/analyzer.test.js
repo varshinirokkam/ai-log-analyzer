@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { analyzeLogs, samples } from "../src/analyzer.js";
+import { formatReport } from "../src/cli.js";
 
 test("detects database timeouts as critical", () => {
   const result = analyzeLogs(samples.database);
@@ -29,4 +30,11 @@ test("reports healthy logs when no problem is detected", () => {
 
 test("rejects empty input", () => {
   assert.throws(() => analyzeLogs("  "), /Paste at least one/);
+});
+
+test("formats a readable command-line report", () => {
+  const report = formatReport(analyzeLogs(samples.database), false);
+  assert.match(report, /SEVERITY\s+CRITICAL/);
+  assert.match(report, /PROBABLE CAUSE/);
+  assert.match(report, /RECOMMENDED ACTIONS/);
 });

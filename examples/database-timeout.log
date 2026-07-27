@@ -1,0 +1,4 @@
+2026-07-26T18:10:01Z INFO request started path=/checkout request_id=req-1042
+2026-07-26T18:10:06Z ERROR database timeout after 5000ms
+2026-07-26T18:10:06Z ERROR connection pool exhausted active=50 max=50
+2026-07-26T18:10:06Z INFO request completed status=503 duration=5021ms
